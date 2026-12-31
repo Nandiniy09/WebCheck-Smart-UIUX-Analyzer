@@ -1,0 +1,21 @@
+<aside class="sidebar" th:fragment="sidebar">
+<a href="/analysis" class="brand"><div class="brand-mark">W</div><div>WebCheck<small>SMART WEBSITE ANALYZER</small></div></a>
+<nav class="nav">
+<div class="nav-title">WORKSPACE</div>
+<a href="/analysis">＋ <span>New Analysis</span></a>
+<a href="/report">◈ <span>Full Report</span></a>
+<a href="/history">◷ <span>History</span></a>
+<div class="nav-title">ANALYSIS</div>
+<a href="/ui-analysis">◉ <span>UI / UX Findings</span></a>
+<a href="/code-analysis">⌘ <span>Code Quality</span></a>
+<a href="/accessibility">A <span>Accessibility</span></a>
+<div class="nav-title">IMPROVE</div>
+<a href="/suggestions">✦ <span>Fix Suggestions</span></a>
+<a href="/auto-fix">⚡ <span>Auto Fix</span></a>
+<a href="/live-preview">▷ <span>Live Preview</span></a>
+<a href="/score">◈ <span>Score Dashboard</span></a>
+<div class="nav-title">PREFERENCES</div>
+<a href="/settings">⚙ <span>Settings</span></a>
+</nav>
+<div class="side-bottom"><div class="user-mini"><div class="avatar" th:text="${#strings.substring(userName,0,1).toUpperCase()}">W</div><div><b th:text="${userName}">User</b><span th:text="${userRole}">Student</span></div></div><form method="post" action="/logout"><button class="sidebar-logout" type="submit">Log out</button></form></div>
+</aside>

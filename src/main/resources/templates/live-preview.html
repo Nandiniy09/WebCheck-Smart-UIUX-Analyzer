@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Preview · WebCheck</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><div th:replace="~{fragments/sidebar :: sidebar}"></div>
+<main class="main">
+<div class="topbar"><div class="crumb">WebCheck / Live Preview</div><a href="/analysis" class="btn primary">＋ New Analysis</a></div>
+<span class="eyebrow">REAL WEBSITE PREVIEW</span>
+<h1>See your website in a browser.</h1>
+<p class="sub">The improved source is rendered below. HTML, CSS, JavaScript and image URLs are displayed as the browser would render them.</p>
+
+<div class="preview-toolbar">
+  <div class="analysis-actions">
+    <button class="btn" id="previewOriginal">Original</button>
+    <button class="btn primary" id="previewImproved">Improved</button>
+  </div>
+  <div class="analysis-actions">
+    <button class="btn primary" data-device="desktop">Desktop</button>
+    <button class="btn" data-device="tablet">Tablet</button>
+    <button class="btn" data-device="mobile">Mobile</button>
+  </div>
+</div>
+
+<div class="preview-shell browser-preview" style="margin-top:16px">
+  <div class="browser-bar">
+    <div class="browser-dots"><i></i><i></i><i></i></div>
+    <div class="browser-address" th:text="${row.name}">Live Website Preview</div>
+    <span class="browser-status">● LIVE</span>
+  </div>
+  <div class="preview-viewport">
+    <iframe id="sitePreviewFrame" sandbox="allow-scripts allow-forms allow-modals"
+      referrerpolicy="no-referrer" title="Live website preview"></iframe>
+  </div>
+</div>
+
+<textarea id="previewOriginalSource" hidden th:text="${row.source}"></textarea>
+<textarea id="previewImprovedSource" hidden th:text="${result.fixed}"></textarea>
+<div class="preview-note">Preview is based on the selected analysis, not automatically the newest history item. Imported pages may look different if cross-domain CSS, scripts, fonts or images cannot be loaded. The preview runs in a sandbox.</div><p><a class="btn" th:href="@{/report(analysis=${row.id})}">Back to this report</a></p>
+</main>
+<script src="/js/app.js"></script>
+</body></html>

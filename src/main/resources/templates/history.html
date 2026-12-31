@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History · WebCheck</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><div th:replace="~{fragments/sidebar :: sidebar}"></div>
+<main class="main">
+<div class="topbar"><div class="crumb">WebCheck / History</div><a href="/analysis" class="btn primary">＋ New Analysis</a></div>
+<h1>Analysis history</h1><p class="sub">Your completed website analyses are saved here.</p>
+<div class="card history-card" style="margin-top:18px">
+<div class="history-item" th:each="x : ${history}">
+  <div class="history-info">
+    <b th:text="${x.name}">Website</b>
+    <span th:text="${'Analysis #'+x.id+' · '+x.created_at}">Analysis</span>
+  </div>
+  <div class="history-actions">
+    <span class="status good" th:text="${x.score+'/100'}">90/100</span>
+    <a class="btn" th:href="@{/report(analysis=${x.id})}">View Report &amp; Code</a>
+    <form method="post" action="/history/delete" onsubmit="return confirm('Delete this analysis from history?');">
+      <input type="hidden" name="id" th:value="${x.id}">
+      <button class="btn danger-btn" type="submit">Delete</button>
+    </form>
+  </div>
+</div>
+<div th:if="${#lists.isEmpty(history)}" class="empty-note">
+  <b>No analyses yet.</b><br><span>Run an analysis to create your first history entry.</span>
+</div>
+</div></main><script src="/js/app.js"></script></body></html>
